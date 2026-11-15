@@ -11,6 +11,27 @@ use App\Http\Resources\VentaCollection;
 
 class VentaController extends Controller
 {
+    public function __construct()
+{
+    // Todos los métodos requieren autenticación
+    $this->middleware('auth:sanctum');
+
+    // Consultar ventas
+    $this->middleware('permission:ver ventas')->only([
+        'index',
+        'show'
+    ]);
+
+    // Registrar ventas
+    $this->middleware('permission:crear ventas')->only('store');
+
+    // Actualizar ventas
+    $this->middleware('permission:editar ventas')->only('update');
+
+    // Eliminar ventas
+    $this->middleware('permission:eliminar ventas')->only('destroy');
+}
+
     // CONSULTAR TODAS LAS VENTAS
     public function index()
     {

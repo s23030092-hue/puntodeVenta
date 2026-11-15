@@ -12,6 +12,27 @@ use Illuminate\Http\Request;
 
 class ProductoController extends Controller
 {
+    public function __construct()
+{
+    // Todos los métodos requieren autenticación
+    $this->middleware('auth:sanctum');
+
+    // Consultar productos
+    $this->middleware('permission:ver productos')->only([
+        'index',
+        'show'
+    ]);
+
+    // Registrar productos
+    $this->middleware('permission:crear productos')->only('store');
+
+    // Actualizar productos
+    $this->middleware('permission:editar productos')->only('update');
+
+    // Eliminar productos
+    $this->middleware('permission:eliminar productos')->only('destroy');
+}
+
     // CONSULTAR TODOS LOS PRODUCTOS
     public function index()
     {

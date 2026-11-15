@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ProductoController;
 use App\Http\Controllers\Api\VentaController;
 use App\Http\Controllers\Api\DetalleVentaController;
-
+use App\Http\Controllers\Api\AuthController;
 
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
@@ -18,3 +18,6 @@ Route::apiResource('productos', ProductoController::class);
 Route::apiResource('ventas', VentaController::class);
 // Rutas CRUD de detalles de ventas
 Route::apiResource('detalles-ventas', DetalleVentaController::class);
+
+// Ruta para iniciar sesión
+Route::post('/login', [AuthController::class, 'login']);

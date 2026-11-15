@@ -11,6 +11,26 @@ use App\Http\Resources\DetalleVentaCollection;
 
 class DetalleVentaController extends Controller
 {
+    public function __construct()
+{
+    // Todos los métodos requieren autenticación
+    $this->middleware('auth:sanctum');
+
+    // Consultar detalles de ventas
+    $this->middleware('permission:ver detalles ventas')->only([
+        'index',
+        'show'
+    ]);
+
+    // Registrar detalles de ventas
+    $this->middleware('permission:crear detalles ventas')->only('store');
+
+    // Actualizar detalles de ventas
+    $this->middleware('permission:editar detalles ventas')->only('update');
+
+    // Eliminar detalles de ventas
+    $this->middleware('permission:eliminar detalles ventas')->only('destroy');
+}
     // CONSULTAR TODOS LOS DETALLES
     public function index()
     {
