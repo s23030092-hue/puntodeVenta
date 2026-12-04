@@ -36,47 +36,57 @@ class ProductoController extends Controller
     // CONSULTAR TODOS LOS PRODUCTOS
     public function index()
     {
-        $productos = Producto::all();
+    $this->authorize('viewAny', Producto::class);
 
-        return new ProductoCollection($productos);
+    $productos = Producto::all();
+
+    return new ProductoCollection($productos);
     }
 
     // CONSULTAR UN PRODUCTO
     public function show($id)
     {
-        $producto = Producto::findOrFail($id);
+    $producto = Producto::findOrFail($id);
 
-        return new ProductoResource($producto);
+    $this->authorize('view', $producto);
+
+    return new ProductoResource($producto);
     }
 
     // REGISTRAR UN PRODUCTO
     public function store(StoreProductoRequest $request)
     {
-        $producto = Producto::create($request->validated());
+    $this->authorize('create', Producto::class);
 
-        return response()->json([
-            'mensaje' => 'Producto registrado correctamente',
-            'producto' => new ProductoResource($producto)
-        ], 201);
+    $producto = Producto::create($request->validated());
+
+    return response()->json([
+        'mensaje' => 'Producto registrado correctamente',
+        'producto' => new ProductoResource($producto)
+    ], 201);
     }
 
     // ACTUALIZAR UN PRODUCTO
     public function update(UpdateProductoRequest $request, $id)
     {
-        $producto = Producto::findOrFail($id);
+    $producto = Producto::findOrFail($id);
 
-        $producto->update($request->validated());
+    $this->authorize('update', $producto);
 
-        return response()->json([
-            'mensaje' => 'Producto actualizado correctamente',
-            'producto' => new ProductoResource($producto)
-        ], 200);
-    }
+    $producto->update($request->validated());
+
+    return response()->json([
+        'mensaje' => 'Producto actualizado correctamente',
+        'producto' => new ProductoResource($producto)
+    ], 200);
+}
 
     // ELIMINAR UN PRODUCTO
     public function destroy($id)
     {
         $producto = Producto::findOrFail($id);
+
+        $this->authorize('delete', $producto);
 
         $producto->delete();
 

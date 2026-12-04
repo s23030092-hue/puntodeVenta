@@ -34,6 +34,8 @@ class DetalleVentaController extends Controller
     // CONSULTAR TODOS LOS DETALLES
     public function index()
     {
+        $this->authorize('viewAny', DetalleVenta::class);
+
         $detalles = DetalleVenta::all();
 
         return new DetalleVentaCollection($detalles);
@@ -44,12 +46,16 @@ class DetalleVentaController extends Controller
     {
         $detalle = DetalleVenta::findOrFail($id);
 
+        $this->authorize('view', $detalle);
+
         return new DetalleVentaResource($detalle);
     }
 
     // REGISTRAR UN DETALLE
     public function store(StoreDetalleVentaRequest $request)
 {
+    $this->authorize('create', DetalleVenta::class);
+
     $detalle = DetalleVenta::create($request->validated());
 
     return response()->json([
@@ -63,6 +69,8 @@ class DetalleVentaController extends Controller
     {
         $detalle = DetalleVenta::findOrFail($id);
 
+        $this->authorize('update', $detalle);
+
         $detalle->update($request->validated());
 
         return response()->json([
@@ -75,6 +83,8 @@ class DetalleVentaController extends Controller
     public function destroy($id)
     {
         $detalle = DetalleVenta::findOrFail($id);
+
+        $this->authorize('delete', $detalle);
 
         $detalle->delete();
 

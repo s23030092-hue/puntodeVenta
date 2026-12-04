@@ -35,6 +35,8 @@ class VentaController extends Controller
     // CONSULTAR TODAS LAS VENTAS
     public function index()
     {
+        $this->authorize('viewAny', Venta::class);
+
         $ventas = Venta::all();
 
         return new VentaCollection($ventas);
@@ -45,12 +47,16 @@ class VentaController extends Controller
     {
         $venta = Venta::findOrFail($id);
 
+        $this->authorize('view', $venta);
+
         return new VentaResource($venta);
     }
 
     // REGISTRAR UNA VENTA
     public function store(StoreVentaRequest $request)
     {
+        $this->authorize('create', Venta::class);
+
         $venta = Venta::create($request->validated());
 
         return response()->json([
@@ -64,6 +70,8 @@ class VentaController extends Controller
     {
         $venta = Venta::findOrFail($venta);
 
+        $this->authorize('update', $venta);
+
         $venta->update($request->validated());
 
         return response()->json([
@@ -76,6 +84,8 @@ class VentaController extends Controller
     public function destroy($id)
     {
         $venta = Venta::findOrFail($id);
+
+        $this->authorize('delete', $venta);
 
         $venta->delete();
 
