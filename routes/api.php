@@ -8,6 +8,11 @@ use App\Http\Controllers\Api\DetalleVentaController;
 use App\Http\Controllers\Api\AuthController;
 
 
+// Ruta OPTIONS para solicitudes CORS (preflight)
+Route::options('/{any}', function () {
+    return response()->json([], 200);
+})->where('any', '.*');
+
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
