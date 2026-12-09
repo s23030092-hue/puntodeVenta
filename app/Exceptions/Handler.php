@@ -38,4 +38,15 @@ class Handler extends ExceptionHandler
             //
         });
     }
+
+    protected function unauthenticated($request, \Illuminate\Auth\AuthenticationException $exception)
+{
+    if ($request->expectsJson() || $request->is('api/*')) {
+        return response()->json([
+            'message' => 'Unauthenticated.'
+        ], 401);
+    }
+
+    return redirect()->guest($exception->redirectTo() ?? route('login'));
+}
 }
