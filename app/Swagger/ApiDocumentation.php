@@ -10,8 +10,8 @@ namespace App\Swagger;
  * )
  *
  * @OA\Server(
- *     url="http://127.0.0.1:8000",
- *     description="Servidor local de desarrollo"
+ *     url="https://puntodeventa-production-b135f3f6.up.railway.app",
+ *     description="Servidor de producción Railway"
  * )
  *
  * @OA\SecurityScheme(
